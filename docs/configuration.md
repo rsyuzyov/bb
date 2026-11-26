@@ -771,8 +771,10 @@ selection), `reasoningCli` (launch-time reasoning flags), `nativeReasoning`
 (`{"user": [...], "project": [...]}` relative paths; an entry is a path or
 `{"path": ..., "recursive": true, "ancestors": true}`), `permissionCli`
 (permission-mode launch flags), `supportsManualCompaction` (bb hides
-`/compact` otherwise), `providerUsage`, and `dialect` (`cursor`, `opencode`,
-`omp`, or `grok`).
+`/compact` otherwise), `providerUsage`, `dialect` (`cursor`, `opencode`,
+`omp`, or `grok`), and `fork` (`"none"`, the default, or `"tip"`). Declare
+`"fork": "tip"` when the agent advertises ACP `session/fork`; side chat and
+`bb thread fork` are refused for a provider without it.
 
 Changes apply immediately, with no restart. A custom agent's command is local
 code execution and only works with a co-located daemon. The `customAcpAgents`

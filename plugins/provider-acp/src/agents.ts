@@ -56,6 +56,7 @@ export const customAcpAgentSchema = z
     permissionCli: launchSpecFields.permissionCli,
     supportsManualCompaction: z.boolean().default(false),
     providerUsage: z.boolean().optional(),
+    fork: z.enum(["none", "tip"]).default("none"),
   })
   .strict();
 export type CustomAcpAgent = z.infer<typeof customAcpAgentSchema>;
@@ -100,7 +101,7 @@ export function customAcpAgentDefinition(
       ? { modelCatalogScope: "workspace" as const }
       : {}),
     visibility: "always",
-    fork: "none",
+    fork: agent.fork,
     supportsManualCompaction: agent.supportsManualCompaction,
   };
 }

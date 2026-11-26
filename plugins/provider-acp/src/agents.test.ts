@@ -31,6 +31,7 @@ describe("parseCustomAcpAgents", () => {
         args: [],
         env: {},
         supportsManualCompaction: false,
+        fork: "none",
       },
     ]);
   });
@@ -215,6 +216,41 @@ describe("customAcpAgentDefinition", () => {
     });
     expect(definition.supportsManualCompaction).toBe(true);
     expect(definition.fork).toBe("none");
+  });
+
+  it("carries an explicit tip fork declaration", () => {
+    const [agent] = parseCustomAcpAgents({
+      entries: [
+        {
+          id: "kiro",
+          displayName: "Kiro",
+          command: "kiro-cli",
+          args: ["acp", "--agent-engine=v3"],
+          fork: "tip",
+        },
+      ],
+      reservedProviderIds: reserved,
+    }).agents;
+    if (agent === undefined) throw new Error("expected the agent to parse");
+
+    expect(customAcpAgentDefinition(agent).fork).toBe("tip");
+  });
+
+  it("rejects a fork value outside none and tip", () => {
+    const result = parseCustomAcpAgents({
+      entries: [
+        {
+          id: "kiro",
+          displayName: "Kiro",
+          command: "kiro-cli",
+          fork: "checkpoint",
+        },
+      ],
+      reservedProviderIds: reserved,
+    });
+
+    expect(result.agents).toHaveLength(0);
+    expect(result.problems.join(" ")).toContain("fork");
   });
 });
 

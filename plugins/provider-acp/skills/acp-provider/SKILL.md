@@ -193,3 +193,6 @@ restart is needed.
   workspace, each a relative path without dot segments.
 - `supportsManualCompaction` (default `false`) shows `/compact` only for agents
   that accept an explicit compaction request.
+- `fork` (`"none"` by default, or `"tip"`) declares that the agent advertises
+  ACP `session/fork`. Without it, side chat and `bb thread fork` are refused
+  for the provider even when the agent supports forking.
